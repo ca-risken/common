@@ -12,6 +12,9 @@ import (
 	"github.com/Ullaakut/nmap"
 )
 
+// UserAgent identifies HTTP requests sent by RISKEN Portscan.
+const UserAgent = "RISKEN/1.0 nmap"
+
 func analyzeHTTP(target string, port int) (map[string]interface{}, error) {
 	open, err := checkHTTPOpenProxy(target, port)
 	if err != nil {
@@ -27,6 +30,7 @@ func analyzeHTTP(target string, port int) (map[string]interface{}, error) {
 	if err != nil {
 		return ret, nil
 	}
+	req.Header.Set("User-Agent", UserAgent)
 	transport := &http.Transport{
 		TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
 	}
@@ -50,7 +54,7 @@ func analyzeHTTP(target string, port int) (map[string]interface{}, error) {
 		fmt.Printf("%v", err)
 		return ret, nil
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	ret["status"] = resp.Status
 	if resp.Header.Get("Server") != "" {
