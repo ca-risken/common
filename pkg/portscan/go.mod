@@ -6,7 +6,6 @@ require (
 	github.com/Ullaakut/nmap v2.0.2+incompatible
 	github.com/Ullaakut/nmap/v2 v2.1.1
 	github.com/ca-risken/core v0.16.1-0.20261002050808-7575b0301069
-	github.com/google/go-cmp v0.5.9
 )
 
 require (
