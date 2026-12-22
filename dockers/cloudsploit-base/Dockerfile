@@ -8,7 +8,7 @@ RUN git clone https://github.com/gassara-kys/env-injector.git -b ${ENV_INJECTOR_
   && go mod download \
   && CGO_ENABLED=0 GOOS=linux go build -buildvcs=false -o /go/bin/
 
-FROM node:lts-alpine3.12
+FROM node:22-alpine
 ARG CLOUDSPLOIT_VERSION=v2.0.0
 RUN apk add --no-cache ca-certificates tzdata git \
   && cd /opt  \
