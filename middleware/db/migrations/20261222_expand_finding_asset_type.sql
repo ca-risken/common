@@ -1,1 +1,0 @@
-ALTER TABLE finding MODIFY asset_type VARCHAR(255) DEFAULT NULL;
